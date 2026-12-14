@@ -27,6 +27,12 @@ versions:
   daq: main
   techui: main
 
+# syncOptions for every child Application. Leaves out the chart default
+# RespectIgnoreDifferences=true.
+syncOptions:
+  # don't restart pods unless there has been a change
+  - ApplyOutOfSyncOnly=true
+
 services:
   # Each item is of the form:
   #   service: service name as it appears in K8S (statefulset/deployment name)
