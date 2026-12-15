@@ -27,11 +27,20 @@ versions:
   daq: main
   techui: main
 
-# syncOptions for every child Application. Leaves out the chart default
-# RespectIgnoreDifferences=true.
+# syncOptions for every child Application. This list replaces the chart default.
+# Testing with every option enabled except Replace=true.
 syncOptions:
+  # skip schema validation
+  - Validate=false
+  - CreateNamespace=true
   # don't restart pods unless there has been a change
   - ApplyOutOfSyncOnly=true
+  - RespectIgnoreDifferences=true
+  - ServerSideApply=true
+  - PruneLast=true
+  - PrunePropagationPolicy=foreground
+  - Prune=true
+  - Delete=true
 
 services:
   # Each item is of the form:
